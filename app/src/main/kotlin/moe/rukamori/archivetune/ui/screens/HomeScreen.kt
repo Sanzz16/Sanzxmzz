@@ -372,6 +372,13 @@ private fun HomeContent(
                             .align(Alignment.TopCenter),
                 ) {
                     item(
+                        key = "home_ios_greeting",
+                        contentType = "ios_greeting",
+                    ) {
+                        IosHomeGreeting(modifier = Modifier.animateItem())
+                    }
+
+                    item(
                         key = "home_streak",
                         contentType = "streak_card",
                     ) {
