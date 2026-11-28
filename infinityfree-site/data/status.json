@@ -1,0 +1,15 @@
+{
+  "update": {
+    "enabled": false,
+    "versionName": "1.0.8",
+    "versionCode": 143,
+    "message": "Versi terbaru Santrix Music. Tautan unduhan akan aktif setelah file APK resmi tersedia.",
+    "downloadUrl": "",
+    "downloadArm64": "",
+    "downloadArm32": "",
+  },
+  "changelog": {
+    "md": "## Santrix Music\n\nCatatan rilis akan tampil di sini setelah diterbitkan melalui panel admin.",
+    "updatedAt": 0
+  }
+}

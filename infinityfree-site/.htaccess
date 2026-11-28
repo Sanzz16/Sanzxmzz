@@ -1,0 +1,20 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<FilesMatch "^(config\.php|config\.example\.php|README-INFINITYFREE\.md|status\.json|\.env|\.gitignore|\.htaccess)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^data(?:/|$) - [F,L,NC]
+  RewriteRule ^index\.html$ /index.php [R=302,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+</IfModule>
