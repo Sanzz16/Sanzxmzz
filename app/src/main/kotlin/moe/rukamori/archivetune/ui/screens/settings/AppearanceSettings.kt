@@ -180,7 +180,7 @@ fun AppearanceSettings(navController: NavController) {
     val (playerDesignStyle, onPlayerDesignStyleChange) =
         rememberEnumPreference(
             PlayerDesignStyleKey,
-            defaultValue = PlayerDesignStyle.V4,
+            defaultValue = PlayerDesignStyle.V11,
         )
     val (showPlayerVolumeBar, onShowPlayerVolumeBarChange) =
         rememberPreference(
@@ -205,18 +205,26 @@ fun AppearanceSettings(navController: NavController) {
     val (configuredLyricsBackground, onLyricsBackgroundChange) =
         rememberEnumPreference(
             LyricsBackgroundStyleKey,
-            defaultValue = LyricsBackgroundStyle.DEFAULT,
+            defaultValue = LyricsBackgroundStyle.COLORING,
         )
     val (miniPlayerBackground, onMiniPlayerBackgroundChange) =
         rememberEnumPreference(
             MiniPlayerBackgroundStyleKey,
-            defaultValue = MiniPlayerBackgroundStyle.THEME,
+            defaultValue = if (isGlassBackgroundSupported) {
+                MiniPlayerBackgroundStyle.GLASS
+            } else {
+                MiniPlayerBackgroundStyle.BLUR
+            },
         )
     val (pureBlack, onPureBlackChange) = rememberPreference(PureBlackKey, defaultValue = false)
     val (navigationBarBackground, onNavigationBarBackgroundChange) =
         rememberEnumPreference(
             NavigationBarBackgroundStyleKey,
-            defaultValue = NavigationBarBackgroundStyle.THEME,
+            defaultValue = if (isGlassBackgroundSupported) {
+                NavigationBarBackgroundStyle.GLASS
+            } else {
+                NavigationBarBackgroundStyle.BLUR
+            },
         )
     val (navigationBarMode, onNavigationBarModeChange) =
         rememberEnumPreference(

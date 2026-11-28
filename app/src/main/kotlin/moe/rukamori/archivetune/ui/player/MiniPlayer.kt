@@ -58,6 +58,7 @@ import moe.rukamori.archivetune.constants.NavigationBarMode
 import moe.rukamori.archivetune.constants.SwipeSensitivityKey
 import moe.rukamori.archivetune.ui.component.FloatingBarBlurBackground
 import moe.rukamori.archivetune.ui.component.FloatingBarGlassBackground
+import moe.rukamori.archivetune.ui.component.isGlassBackgroundSupported
 import moe.rukamori.archivetune.ui.theme.PlayerColorExtractor
 import moe.rukamori.archivetune.utils.rememberEnumPreference
 import moe.rukamori.archivetune.utils.rememberPreference
@@ -104,7 +105,11 @@ private fun NewMiniPlayer(
     val swipeThumbnail by rememberPreference(moe.rukamori.archivetune.constants.SwipeThumbnailKey, true)
     val miniPlayerBackgroundStyle by rememberEnumPreference(
         key = MiniPlayerBackgroundStyleKey,
-        defaultValue = MiniPlayerBackgroundStyle.THEME,
+        defaultValue = if (isGlassBackgroundSupported) {
+            MiniPlayerBackgroundStyle.GLASS
+        } else {
+            MiniPlayerBackgroundStyle.BLUR
+        },
     )
     val mediaMetadata by playerConnection.mediaMetadata.collectAsStateWithLifecycle()
     var gradientColors by remember {
